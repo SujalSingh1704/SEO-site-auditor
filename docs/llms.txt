@@ -1,0 +1,8 @@
+# Search Visibility Auditor
+
+> A free web tool that audits a page for SEO, GEO, AEO, ADO and SCO. Five rule-based agents score the page out of 100, after a governance rulebook confirms the run is allowed.
+
+## Links
+- [Landing page](https://sujalsingh1704.github.io/SEO/): what it checks, how an audit works, FAQ
+- [Live app](https://seo-analyze.streamlit.app/): run an audit
+- [Source code](https://github.com/SujalSingh1704/SEO): Python, Streamlit, LangGraph

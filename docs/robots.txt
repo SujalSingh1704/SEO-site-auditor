@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sujalsingh1704.github.io/SEO/sitemap.xml

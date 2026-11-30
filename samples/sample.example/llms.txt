@@ -1,0 +1,6 @@
+# Sample Studio
+
+> Practical guides on search visibility for AI answer engines.
+
+## Guides
+- [What is generative engine optimization?](https://sample.example/): definition, core habits and FAQ.

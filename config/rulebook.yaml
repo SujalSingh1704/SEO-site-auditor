@@ -1,0 +1,162 @@
+name: Search Visibility Rulebook
+version: 1.0.0
+owner: "Sujal Singh"
+effective: "2026-11-29"
+
+principles:
+  - Agents read, validate and hash this rulebook before any work starts. No valid rulebook, no run.
+  - Governance (GOV) rules are locked. Disabling or deleting one invalidates the rulebook.
+  - Agents may only run checks that are listed and enabled here.
+  - A failed block rule stops the run. A failed warn rule is logged and the run continues.
+  - Every finding and recommendation cites the rule id that produced it.
+  - Personal data is redacted before any agent or LLM sees it. Outputs are advice, never guarantees.
+
+governance:
+  preflight:
+    - id: GOV-01
+      title: Rulebook loaded, valid and hashed
+      severity: block
+      check: rulebook_integrity
+      locked: true
+      why: Agents must not run without the rules they are bound by.
+    - id: GOV-02
+      title: Operator confirmed permission to audit
+      severity: block
+      check: consent
+      locked: true
+      why: Only audit sites you own or are allowed to test.
+    - id: GOV-03
+      title: Input is a well-formed https URL
+      severity: block
+      check: input_type
+      locked: true
+      params: { allowedSchemes: [https] }
+      why: Plain http and other schemes are refused.
+    - id: GOV-04
+      title: Host not denied and not a private address
+      severity: block
+      check: domain_policy
+      locked: true
+      params: { deny: [localhost, 127.0.0.1, 0.0.0.0, 169.254.169.254, internal, local] }
+      why: Prevents server-side request forgery and auditing internal systems.
+    - id: GOV-05
+      title: Content under the size cap
+      severity: block
+      check: size_limit
+      locked: true
+      params: { maxBytes: 1500000 }
+      why: Keeps cost and latency bounded.
+    - id: GOV-06
+      title: robots.txt allows our user agent
+      severity: block
+      check: robots_respect
+      locked: true
+      params: { userAgent: SearchVisibilityAuditor }
+      why: Respect site owners' crawl preferences.
+    - id: GOV-07
+      title: Personal data detected and redacted before analysis
+      severity: warn
+      check: pii_scan
+      locked: true
+      why: Emails and phone numbers are masked before any agent or LLM sees the text.
+    - id: GOV-08
+      title: Run rate within limit
+      severity: block
+      check: rate_limit
+      locked: true
+      params: { maxRunsPerMinute: 5 }
+      why: Protects target sites and the AI budget.
+  postflight:
+    - id: GOV-20
+      title: Every finding cites a rulebook id
+      severity: block
+      check: findings_cite_rules
+      locked: true
+      why: Transparency and explainability; no unexplained advice.
+    - id: GOV-21
+      title: No personal data in the report
+      severity: block
+      check: no_pii_in_output
+      locked: true
+      why: Data minimisation.
+    - id: GOV-22
+      title: No guaranteed-ranking language in AI text
+      severity: warn
+      check: no_guarantees
+      locked: true
+      params: { banned: [guarantee, guaranteed, "#1 ranking", rank first, "100% visibility"] }
+      why: Honest, non-misleading advice (ethical AI).
+    - id: GOV-23
+      title: AI-written text is labelled for human review
+      severity: warn
+      check: human_review_flag
+      locked: true
+      why: Human-in-the-loop before anything is published (ethical AI).
+    - id: GOV-24
+      title: AI text screened for hateful or abusive content
+      severity: warn
+      check: harmful_content
+      locked: true
+      params: { terms: [kill yourself, subhuman, vermin, racial slur, nazi, terrorist scum] }
+      why: No hate content in outputs.
+
+agents:
+  seo:
+    name: SEO Agent
+    goal: Classic search engine basics. Crawlable, titled, described, structured.
+    rules:
+      - { id: SEO-01, title: Title tag is 30-60 characters, check: title_length, enabled: true, weight: 3, params: { min: 30, max: 60 } }
+      - { id: SEO-02, title: Meta description is 70-160 characters, check: meta_description, enabled: true, weight: 3, params: { min: 70, max: 160 } }
+      - { id: SEO-03, title: Exactly one H1, check: single_h1, enabled: true, weight: 3 }
+      - { id: SEO-04, title: Headings do not skip levels, check: heading_order, enabled: true, weight: 2 }
+      - { id: SEO-05, title: Canonical URL declared, check: canonical, enabled: true, weight: 2 }
+      - { id: SEO-06, title: 90%+ of images have alt text, check: img_alt, enabled: true, weight: 2, params: { minRatio: 0.9 } }
+      - { id: SEO-07, title: html lang attribute set, check: html_lang, enabled: true, weight: 1 }
+      - { id: SEO-08, title: Mobile viewport meta present, check: viewport, enabled: true, weight: 1 }
+      - { id: SEO-09, title: Page is not set to noindex, check: not_noindex, enabled: true, weight: 3 }
+      - { id: SEO-10, title: At least 300 words of content, check: word_count, enabled: true, weight: 1, params: { min: 300 } }
+  geo:
+    name: GEO Agent
+    goal: Generative Engine Optimization. Easy for generative AI to quote and trust.
+    rules:
+      - { id: GEO-01, title: Opening paragraph answers in 60 words or fewer, check: answer_first, enabled: true, weight: 3, params: { maxWords: 60 } }
+      - { id: GEO-02, title: At least 3 concrete numbers or statistics, check: stats_present, enabled: true, weight: 2, params: { min: 3 } }
+      - { id: GEO-03, title: At least 2 outbound links to sources, check: outbound_citations, enabled: true, weight: 2, params: { min: 2 } }
+      - { id: GEO-04, title: Named author or organisation, check: author_byline, enabled: true, weight: 2 }
+      - { id: GEO-05, title: Published or modified date visible to machines, check: freshness, enabled: true, weight: 2 }
+      - { id: GEO-06, title: At least 2 question-style headings, check: question_headings, enabled: true, weight: 2, params: { min: 2 } }
+      - { id: GEO-07, title: Average paragraph 80 words or fewer, check: short_paragraphs, enabled: true, weight: 1, params: { maxAvgWords: 80 } }
+      - { id: GEO-08, title: Uses lists or tables for scannable facts, check: lists_tables, enabled: true, weight: 1 }
+  aeo:
+    name: AEO Agent
+    goal: Answer Engine Optimization. Works as a direct answer in snippets and AI overviews.
+    rules:
+      - { id: AEO-01, title: FAQ or Q&A content present, check: faq_content, enabled: true, weight: 3 }
+      - { id: AEO-02, title: Concise definition near the top, check: definition_lead, enabled: true, weight: 2 }
+      - { id: AEO-03, title: Question headings followed by 40-60 word answers, check: snippet_answers, enabled: true, weight: 2, params: { min: 40, max: 60 } }
+      - { id: AEO-04, title: Steps as an ordered list or HowTo, check: steps_structure, enabled: true, weight: 1 }
+  ado:
+    name: ADO Agent
+    goal: Agent Discovery Optimization. AI agents and crawlers can find and use the site.
+    rules:
+      - { id: ADO-01, title: robots.txt does not block major AI crawlers, check: robots_ai_access, enabled: true, weight: 3, params: { bots: [GPTBot, ClaudeBot, PerplexityBot, Google-Extended] } }
+      - { id: ADO-02, title: llms.txt published, check: llms_txt, enabled: true, weight: 2 }
+      - { id: ADO-03, title: XML sitemap published, check: sitemap_present, enabled: true, weight: 2 }
+      - { id: ADO-04, title: Content readable without JavaScript, check: no_js_content, enabled: true, weight: 2, params: { minTextRatio: 0.1 } }
+      - { id: ADO-05, title: Open Graph title and description, check: open_graph, enabled: true, weight: 1 }
+  sco:
+    name: SCO Agent
+    goal: Semantic Content Optimization. Entities, structured data and topical coverage.
+    rules:
+      - { id: SCO-01, title: JSON-LD structured data present, check: jsonld_present, enabled: true, weight: 3 }
+      - { id: SCO-02, title: Recognised schema.org type, check: schema_type, enabled: true, weight: 2 }
+      - { id: SCO-03, title: Organization or Person entity with sameAs, check: entity_sameas, enabled: true, weight: 2 }
+      - { id: SCO-04, title: BreadcrumbList markup, check: breadcrumb, enabled: true, weight: 1 }
+      - { id: SCO-05, title: Title, H1 and body share a topic term, check: topic_consistency, enabled: true, weight: 2 }
+      - { id: SCO-06, title: At least 3 internal links, check: internal_links, enabled: true, weight: 1, params: { min: 3 } }
+
+scoring:
+  bands:
+    - { min: 85, label: Strong }
+    - { min: 65, label: Fair }
+    - { min: 0, label: Weak }
