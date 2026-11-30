@@ -1,7 +1,7 @@
 {
   "name": "Search Visibility Auditor",
   "short_name": "Visibility Auditor",
-  "start_url": "/SEO/",
+  "start_url": "/SEO-site-auditor/",
   "display": "browser",
   "background_color": "#fbfaf7",
   "theme_color": "#c2410c",

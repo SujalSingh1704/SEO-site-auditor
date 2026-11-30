@@ -113,7 +113,7 @@ def icon(passed: bool, severity: str) -> str:
 
 
 # ---------- header ----------
-st.markdown("[← Back to project home](https://sujalsingh1704.github.io/SEO/)")
+st.markdown("[← Back to project home](https://sujalsingh1704.github.io/SEO-site-auditor/)")
 st.title("🔍 Agentic Search Visibility Auditor")
 st.markdown(
     "**Paste a URL and five AI agents (SEO, GEO, AEO, ADO and SCO) audit it, but only after a "
