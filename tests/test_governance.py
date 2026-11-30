@@ -18,7 +18,6 @@ def ids(results):
     return [r.rule_id for r in results]
 
 
-# ---------- preflight ----------
 def test_preflight_passes_sample():
     results = pre()
     assert blocked_by(results) is None
@@ -64,7 +63,6 @@ def test_normalize_url_strips_only():
     assert normalize_url("  https://a.com/x \n") == "https://a.com/x"
 
 
-# ---------- postflight ----------
 def report(**over):
     base = {
         "status": "complete",

@@ -1,4 +1,3 @@
-"""ADO agent checks. Each returns (passed, value, expected)."""
 from __future__ import annotations
 
 from core.fetcher import robots_allows

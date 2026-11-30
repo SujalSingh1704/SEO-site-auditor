@@ -12,8 +12,8 @@ from core.rulebook import (
     validate_rulebook,
 )
 
-from checks import CHECKS  # noqa: E402
-from governance import GOV_CHECKS  # noqa: E402
+from checks import CHECKS
+from governance import GOV_CHECKS
 
 KNOWN = set(CHECKS) | GOV_CHECKS
 
@@ -63,7 +63,7 @@ def test_override_disables_agent_rule_and_changes_hash(rb):
     original = copy.deepcopy(rb)
     effective = apply_overrides(rb, {"GEO-01"})
     assert "GEO-01" not in {r["id"] for r in agent_rules(effective, "geo")}
-    assert "GEO-01" in {r["id"] for r in agent_rules(rb, "geo")}  # input not mutated
+    assert "GEO-01" in {r["id"] for r in agent_rules(rb, "geo")}
     assert rulebook_hash(effective) != rulebook_hash(original)
     assert len(rulebook_hash(effective)) == 64
 

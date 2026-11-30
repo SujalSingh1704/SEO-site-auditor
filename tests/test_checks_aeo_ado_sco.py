@@ -21,10 +21,9 @@ def ld(obj):
     return f'<script type="application/ld+json">{json.dumps(obj)}</script>'
 
 
-W = lambda n: " ".join(["word"] * n)  # noqa: E731
+W = lambda n: " ".join(["word"] * n)
 
 
-# ---------- AEO ----------
 def test_faq_content():
     assert run("faq_content", page(ld({"@type": "FAQPage", "mainEntity": []})))[0]
     assert run("faq_content", page(body="<h2>What is X?</h2><p>X is a thing.</p><h2>Why use X?</h2><p>Speed.</p>"))[0]
@@ -47,7 +46,6 @@ def test_steps_structure():
     assert not run("steps_structure", page(body="<ol><li>a</li></ol>"))[0]
 
 
-# ---------- ADO ----------
 def test_robots_ai_access():
     assert run("robots_ai_access", page(), robots=None)[0]
     assert run("robots_ai_access", page(), robots="User-agent: *\nAllow: /\n")[0]
@@ -76,7 +74,6 @@ def test_open_graph():
     assert not run("open_graph", page('<meta property="og:title" content="T">'))[0]
 
 
-# ---------- SCO ----------
 def test_jsonld_present():
     assert run("jsonld_present", page(ld({"@type": "WebPage"})))[0]
     assert not run("jsonld_present", page())[0]

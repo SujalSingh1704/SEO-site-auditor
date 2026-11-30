@@ -1,4 +1,3 @@
-"""Shared data types passed between the pipeline stages."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

@@ -1,8 +1,3 @@
-"""LangGraph multi-agent pipeline with governance before and after the agents.
-
-preflight ─┬─► fetch ─┬─► prepare ─► (seo | geo | aeo | ado | sco) ─► judge ─► postflight ─► END
-           └─► blocked ◄┘
-"""
 from __future__ import annotations
 
 import operator
@@ -156,7 +151,7 @@ def run_pipeline(url: str, consent: bool, rulebook: dict, validation_errors: lis
                 if delta and "report" in delta:
                     report = delta["report"]
         return report or _system_error(state, "Pipeline ended without a report")
-    except Exception as e:  # noqa: BLE001 - the UI must never see a traceback
+    except Exception as e:
         return _system_error(state, f"{type(e).__name__}: {str(e)[:160]}")
 
 

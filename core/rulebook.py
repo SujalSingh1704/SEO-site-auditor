@@ -1,4 +1,3 @@
-"""Load, hash, validate and override the YAML rulebook."""
 from __future__ import annotations
 
 import copy
@@ -17,7 +16,7 @@ AGENT_KEYS = ("seo", "geo", "aeo", "ado", "sco")
 
 
 class RulebookError(Exception):
-    """The rulebook file is missing or cannot be parsed."""
+    pass
 
 
 def load_rulebook(path: str | Path) -> dict:

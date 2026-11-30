@@ -1,4 +1,3 @@
-"""SCO agent checks. Each returns (passed, value, expected)."""
 from __future__ import annotations
 
 import re

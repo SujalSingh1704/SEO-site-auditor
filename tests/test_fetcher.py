@@ -32,7 +32,6 @@ class FakeResp:
 
 
 class FakeSession:
-    """Maps exact URLs to FakeResp; anything else is a 404."""
 
     def __init__(self, routes):
         self.routes = routes
@@ -60,7 +59,6 @@ def fetch(session, url="https://site.test/", max_bytes=1_500_000):
     return LiveFetcher(session=session).fetch(url, max_bytes=max_bytes, user_agent=UA, deny=DENY)
 
 
-# ---------- URL policy ----------
 def test_policy_blocks_http():
     ok, rule, _ = check_url_policy("http://a.com", [], False)
     assert (ok, rule) == (False, "GOV-03")
@@ -92,7 +90,6 @@ def test_robots_allows():
     assert not robots_allows(f"User-agent: {UA}\nDisallow: /", UA, "https://x.test/a")
 
 
-# ---------- LiveFetcher ----------
 def test_live_fetch_ok(public_dns):
     s = FakeSession({
         "https://site.test/robots.txt": FakeResp(200, b"User-agent: *\nAllow: /\n", {"Content-Type": "text/plain"}),
@@ -103,7 +100,7 @@ def test_live_fetch_ok(public_dns):
     assert "<h1>Hi</h1>" in fr.html
     assert fr.status == 200 and fr.content_type.startswith("text/html")
     assert fr.llms_txt == "# Site"
-    assert fr.sitemap_xml is None  # 404
+    assert fr.sitemap_xml is None
 
 
 def test_redirect_to_http_blocked(public_dns):
@@ -154,7 +151,7 @@ def test_robots_disallow(public_dns):
     with pytest.raises(FetchBlocked) as e:
         fetch(s)
     assert e.value.rule_id == "GOV-06"
-    assert "https://site.test/" not in s.calls  # page never fetched
+    assert "https://site.test/" not in s.calls
 
 
 def test_http_error_status_is_fetch_error(public_dns):
@@ -163,7 +160,6 @@ def test_http_error_status_is_fetch_error(public_dns):
         fetch(s)
 
 
-# ---------- FixtureFetcher ----------
 def test_fixture_fetcher_serves_sample():
     f = FixtureFetcher("samples")
     assert f.resolves_dns is False
@@ -177,7 +173,6 @@ def test_fixture_fetcher_unknown_host():
         FixtureFetcher("samples").fetch("https://nope.example/", max_bytes=10**6, user_agent=UA, deny=DENY)
 
 
-# ---------- final review fixes ----------
 @pytest.mark.parametrize("url", ["https://127.0.0.1\@example.com/", "https://user@example.com/",
                                  "https://exa mple.com/", "https://example.com/\x00"])
 def test_policy_rejects_parser_confusion(url):

@@ -1,4 +1,3 @@
-"""Combine agent scores into an overall score and band (deterministic)."""
 from __future__ import annotations
 
 from core.models import AgentResult

@@ -1,4 +1,3 @@
-"""Lookup helpers for governance rules."""
 from __future__ import annotations
 
 from core.models import GovResult

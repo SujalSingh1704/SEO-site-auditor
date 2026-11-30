@@ -1,4 +1,3 @@
-"""Turn a fetched page into the shared, PII-redacted PageContext."""
 from __future__ import annotations
 
 import copy

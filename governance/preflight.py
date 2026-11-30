@@ -1,4 +1,3 @@
-"""Pre-flight governance: runs before anything is fetched."""
 from __future__ import annotations
 
 from core.fetcher import check_url_policy
@@ -6,7 +5,6 @@ from core.models import GovResult
 from governance.common import make_result, params
 
 CHECK_NAMES = {"rulebook_integrity", "consent", "input_type", "domain_policy", "rate_limit",
-               # enforced during fetch / prepare, but declared in the pre-flight list
                "size_limit", "robots_respect", "pii_scan"}
 
 

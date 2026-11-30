@@ -1,4 +1,38 @@
+# robots.txt for Search Visibility Auditor
+# https://sujalsingh1704.github.io/SEO/
+#
+# Everything on this site is public and may be crawled and indexed,
+# including by AI search and answer engines. A short summary for
+# language models is at /SEO/llms.txt.
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# AI assistants, AI search and model training
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+
+# This project's own auditor
+User-agent: SearchVisibilityAuditor
+Allow: /
+
+# Everyone else
 User-agent: *
 Allow: /
 
-Sitemap: https://sample.example/sitemap.xml
+Sitemap: https://sujalsingh1704.github.io/SEO/sitemap.xml

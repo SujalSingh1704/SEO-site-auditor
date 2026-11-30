@@ -19,7 +19,7 @@ def _all_text(at):
 
 def _ai_off(at):
     t = at.toggle(key="ai")
-    if not t.disabled:  # disabled when no GROQ_API_KEY is configured
+    if not t.disabled:
         t.set_value(False).run()
 
 

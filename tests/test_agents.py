@@ -44,7 +44,7 @@ def test_run_agent_scores_by_weight():
     res = run_agent("seo", make_ctx(seo_page(title="Hi")), RB, None)
     failed = [f.rule_id for f in res.findings if not f.passed]
     assert failed == ["SEO-01"]
-    assert res.score == round(100 * 18 / 21)  # SEO-01 weight 3 of 21
+    assert res.score == round(100 * 18 / 21)
     assert res.name == "SEO Agent" and res.agent == "seo"
 
 

@@ -1,4 +1,3 @@
-"""Optional LLM (Groq via the OpenAI-compatible API). Explains; never scores."""
 from __future__ import annotations
 
 import json
@@ -65,7 +64,7 @@ def recommend(llm: LLM | None, agent: str, rule_ids: set[str], findings: list[Fi
     )
     try:
         items = _parse_json_array(llm.complete(prompt))
-    except Exception:  # noqa: BLE001 - any LLM failure degrades to rule results only
+    except Exception:
         return [], NOTE_FAIL
     recs = []
     for item in items:
@@ -90,6 +89,6 @@ def summarize(llm: LLM | None, overall: int | None, band: str,
     )
     try:
         text = llm.complete(prompt).strip()
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
     return text[:1200] or None

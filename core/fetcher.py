@@ -1,4 +1,3 @@
-"""Governed page fetcher: https only, SSRF guard on every hop, size cap, robots.txt."""
 from __future__ import annotations
 
 import ipaddress
@@ -27,7 +26,7 @@ class FetchBlocked(Exception):
 
 
 class FetchError(Exception):
-    """The page could not be fetched (network, HTTP error, too many redirects)."""
+    pass
 
 
 def _bad_ip(ip: ipaddress._BaseAddress) -> bool:
@@ -51,10 +50,9 @@ def check_url_policy(url: str, deny: list[str], resolve_dns: bool = True) -> tup
     if "@" in parsed.netloc:
         return False, "GOV-03", "URLs with credentials (user@host) are not allowed"
     host = parsed.hostname.lower().rstrip(".")
-    # The host we check must be the host the HTTP client will connect to.
     try:
         client_host = (urllib3.util.parse_url(url).host or "").lower().strip("[]").rstrip(".")
-    except Exception:  # noqa: BLE001
+    except Exception:
         return False, "GOV-03", "Not a valid URL"
     if client_host != host.strip("[]"):
         return False, "GOV-03", "Ambiguous URL: hosts disagree between parsers"
@@ -119,7 +117,6 @@ class LiveFetcher:
         self.timeout = timeout
 
     def _get(self, url: str, max_bytes: int, user_agent: str, deny: list[str]):
-        """GET with manual redirects, policy re-check per hop and a streaming size cap."""
         current = url
         for _hop in range(MAX_REDIRECTS + 1):
             ok, rule, detail = check_url_policy(current, deny, True)
@@ -173,7 +170,6 @@ class LiveFetcher:
 
 
 class FixtureFetcher:
-    """Serves bundled sites from disk: root/<host>/{index.html,robots.txt,llms.txt,sitemap.xml}."""
 
     resolves_dns = False
 

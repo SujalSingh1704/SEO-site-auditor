@@ -1,6 +1,51 @@
-# Sample Studio
+# Search Visibility Auditor
 
-> Practical guides on search visibility for AI answer engines.
+> Search Visibility Auditor is a free, open-source web tool that audits one web page for SEO, GEO, AEO, ADO and SCO and returns a score out of 100. Five rule-based agents run 33 weighted checks in parallel, and a governance agent with 13 locked rules decides whether the audit may run before anything is fetched and reviews the report before it is shown.
 
-## Guides
-- [What is generative engine optimization?](https://sample.example/): definition, core habits and FAQ.
+Key facts:
+
+- Author: Sujal Singh. Last updated: 30 November 2026.
+- Price: free, no account or sign-up needed. The user must confirm they own the site or have permission to audit it.
+- Stack: Python, Streamlit, LangGraph. Open source on GitHub. 125 automated tests.
+- The score measures how closely a page follows known good practices. It does not guarantee a Google ranking or an AI citation.
+
+The five audit areas:
+
+- SEO (Search Engine Optimization): title, meta description, headings, canonical link, image alt text, indexability.
+- GEO (Generative Engine Optimization): answer stated up front, statistics, cited sources, author and date.
+- AEO (Answer Engine Optimization): FAQ content, short definitions, answers of 40 to 60 words.
+- ADO (Agent Discovery Optimization): robots.txt allows AI crawlers, llms.txt, XML sitemap, content readable without JavaScript, Open Graph tags.
+- SCO (Semantic Content Optimization): structured data (schema.org), entities, breadcrumbs, internal links.
+
+How an audit runs:
+
+1. The governance agent loads the YAML rulebook, validates it and records its SHA-256 hash.
+2. It checks permission, https, private or localhost addresses and the rate limit. A failed blocking rule stops the run and names the rule, for example "Blocked by GOV-03".
+3. The page is fetched with a size cap, and the site's robots.txt is respected.
+4. Emails and phone numbers are masked before any agent reads the text.
+5. The five agents score the page in parallel.
+6. A final governance pass checks that every finding cites a real rule and contains no personal data, and removes "guaranteed ranking" claims.
+
+## Docs
+
+- [Project home](https://sujalsingh1704.github.io/SEO/): overview of the auditor, what it checks and who built it
+- [What it checks](https://sujalsingh1704.github.io/SEO/#what-it-checks): the five areas, SEO, GEO, AEO, ADO and SCO
+- [How an audit works](https://sujalsingh1704.github.io/SEO/#how-it-works): the governed pipeline from permission check to final report
+- [Why a rulebook](https://sujalsingh1704.github.io/SEO/#governance): the governance rules and which ones are locked
+- [FAQ](https://sujalsingh1704.github.io/SEO/#faq): cost, sign-up, SEO vs GEO, and what the score does and does not mean
+
+## App
+
+- [Live auditor](https://seo-analyze.streamlit.app/): paste an https URL to run an audit, or try the bundled sample page
+
+## Source
+
+- [GitHub repository](https://github.com/SujalSingh1704/SEO): full source code, README and tests
+- [Rulebook](https://github.com/SujalSingh1704/SEO/blob/main/config/rulebook.yaml): every governance and agent rule, with its weight and severity
+- [README](https://github.com/SujalSingh1704/SEO/blob/main/README.md): setup, architecture and how to run it locally
+
+## Optional
+
+- [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide): the SEO practices the checks are based on
+- [llms.txt proposal](https://llmstxt.org/): the standard this file follows
+- [Sitemap](https://sujalsingh1704.github.io/SEO/sitemap.xml): XML sitemap of the project site

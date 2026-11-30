@@ -3,8 +3,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core.models import FetchResult  # noqa: E402
-from core.page import build_context  # noqa: E402
+from core.models import FetchResult
+from core.page import build_context
 
 
 def make_ctx(html: str, url="https://site.test/", robots=None, llms=None, sitemap=None,

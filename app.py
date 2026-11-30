@@ -1,9 +1,3 @@
-"""Agentic Search Visibility Auditor — one Streamlit page.
-
-Five AI agents (SEO, GEO, AEO, ADO, SCO) audit a page, but only after a governance agent
-has read the rulebook and confirmed the run is compliant. A second governance pass checks
-the report before it is shown.
-"""
 from __future__ import annotations
 
 import json
@@ -55,7 +49,6 @@ NODE_LABELS = {
 st.set_page_config(page_title="Agentic Search Visibility Auditor",
                    page_icon=str(ROOT / "docs" / "favicon-48.png"), layout="wide")
 
-# Hide Streamlit's top-right toolbar (Share, star, edit, GitHub, menu) for a cleaner public page.
 st.markdown(
     """<style>
     [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stAppDeployButton"],
@@ -65,14 +58,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------- secrets: .env locally, st.secrets on Streamlit Cloud ----------
 load_dotenv(ROOT / ".env")
 try:
     if "GROQ_API_KEY" in st.secrets:
         os.environ["GROQ_API_KEY"] = str(st.secrets["GROQ_API_KEY"])
     if "LLM_MODEL" in st.secrets:
         os.environ["LLM_MODEL"] = str(st.secrets["LLM_MODEL"])
-except Exception:  # noqa: BLE001 - no secrets file is fine
+except Exception:
     pass
 
 ss = st.session_state
@@ -80,9 +72,7 @@ ss.setdefault("run_times", [])
 ss.setdefault("report", None)
 
 
-# ---------- rulebook: load, apply this session's toggles, validate ----------
 def load_effective() -> tuple[dict, dict, list[str]]:
-    """Returns (base rulebook, effective rulebook, validation errors)."""
     try:
         base = load_rulebook(RULEBOOK_PATH)
     except RulebookError as e:
@@ -112,9 +102,8 @@ def icon(passed: bool, severity: str) -> str:
     return "✅" if passed else ("⛔" if severity == "block" else "⚠️")
 
 
-# ---------- header ----------
 st.markdown("[← Back to project home](https://sujalsingh1704.github.io/SEO-site-auditor/)")
-st.title("🔍 Agentic Search Visibility Auditor")
+st.title("Agentic Search Visibility Auditor")
 st.markdown(
     "**Paste a URL and five AI agents (SEO, GEO, AEO, ADO and SCO) audit it, but only after a "
     "governance agent has read the rulebook and confirmed the run is compliant.** Every score comes "
@@ -126,7 +115,6 @@ for col, (abbr, name, desc) in zip(cols, PILLARS):
     col.markdown(f"**{abbr}** · {name}")
     col.caption(desc)
 
-# ---------- input ----------
 st.subheader("Run an audit")
 mode = st.radio("What to audit", ["Live URL", "Sample page"], horizontal=True, key="mode")
 if mode == "Live URL":
@@ -147,10 +135,9 @@ with st.expander("Architecture: the multi-agent graph", expanded=False):
                "routes to the blocked path. The five agents run in parallel.")
     try:
         st.graphviz_chart(cached_dot())
-    except Exception:  # noqa: BLE001
+    except Exception:
         st.code(cached_dot(), language="dot")
 
-# ---------- run ----------
 if run_clicked:
     sample = mode == "Sample page"
     fetcher = FixtureFetcher(SAMPLES) if sample else LiveFetcher()
@@ -163,7 +150,7 @@ if run_clicked:
                 status.write(f"{icon(g.passed, g.severity)} `{g.rule_id}` {g.title}: {g.detail}")
             for key, res in (update.get("agent_results") or {}).items():
                 score = "not scored" if res.score is None else f"{res.score}/100"
-                status.write(f"🤖 {res.name}: {score}")
+                status.write(f"{res.name}: {score}")
 
         report = run_pipeline(target, consent, rulebook, validation_errors, fetcher, llm,
                               ss["run_times"], on_node)
@@ -173,7 +160,6 @@ if run_clicked:
     ss["run_times"] = [t for t in ss["run_times"] if t > time.time() - 60] + [time.time()]
     ss["report"] = report
 
-# ---------- report ----------
 report = ss.get("report")
 if report:
     st.subheader("Result")
@@ -198,7 +184,7 @@ if report:
             col.metric(a.get("name", key.upper()), "—" if a.get("score") is None else f"{a['score']}")
         if report.get("summary"):
             st.info(report["summary"])
-            st.caption(f"🧑‍⚖️ {report.get('ai_label')}")
+            st.caption(f"{report.get('ai_label')}")
         tabs = st.tabs([agents[k]["name"] for k in AGENTS if k in agents])
         for tab, key in zip(tabs, [k for k in AGENTS if k in agents]):
             a = agents[key]
@@ -214,7 +200,7 @@ if report:
                     st.markdown("**AI recommendations**")
                     for rec in a["recommendations"]:
                         st.markdown(f"- `{rec['rule_id']}` {rec['text']}")
-                    st.caption(f"🧑‍⚖️ {report.get('ai_label')}")
+                    st.caption(f"{report.get('ai_label')}")
                 elif a.get("llm_note"):
                     st.caption(a["llm_note"])
     with st.expander("Governance log", expanded=report["status"] != "complete"):
@@ -223,7 +209,6 @@ if report:
     st.download_button("Download JSON report", json.dumps(report, indent=2, default=str),
                        file_name="visibility-audit.json", mime="application/json", key="download")
 
-# ---------- rulebook ----------
 st.subheader("Rulebook")
 if not base_rb:
     st.error("⛔ GOV-01: " + "; ".join(validation_errors))
@@ -250,7 +235,7 @@ else:
             st.markdown(f"**{spec.get('name', key.upper())}**")
             for r in spec.get("rules") or []:
                 if not isinstance(r, dict) or not r.get("id"):
-                    continue  # GOV-01 already reports the malformed rule
+                    continue
                 st.checkbox(f"{r['id']} {r.get('title', '')}", value=ss.get(f"rule_{r['id']}", True),
                             key=f"rule_{r['id']}")
     with st.expander("Raw rulebook (YAML)"):

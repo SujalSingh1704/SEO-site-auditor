@@ -1,4 +1,3 @@
-"""Run one agent: its enabled rulebook checks, a weighted score, then optional LLM advice."""
 from __future__ import annotations
 
 from agents.llm import LLM, recommend
@@ -17,7 +16,7 @@ def run_agent(agent: str, ctx: PageContext, rb: dict, llm: LLM | None) -> AgentR
         check = CHECKS[rule["check"]]
         try:
             passed, value, expected = check(ctx, rule.get("params") or {})
-        except Exception as e:  # noqa: BLE001 - a broken check must not crash the run
+        except Exception as e:
             passed, value, expected = False, f"check error: {type(e).__name__}", "check runs"
         findings.append(Finding(rule["id"], rule.get("title", rule["id"]), bool(passed),
                                 redact(str(value))[0], redact(str(expected))[0],

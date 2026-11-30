@@ -1,4 +1,3 @@
-"""SEO agent checks. Each returns (passed, value, expected)."""
 from __future__ import annotations
 
 from checks.common import short, word_count as _wc

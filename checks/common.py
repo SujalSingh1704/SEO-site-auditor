@@ -1,4 +1,3 @@
-"""Helpers shared by the check modules."""
 from __future__ import annotations
 
 import re

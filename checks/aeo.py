@@ -1,4 +1,3 @@
-"""AEO agent checks. Each returns (passed, value, expected)."""
 from __future__ import annotations
 
 import re
@@ -10,7 +9,6 @@ DEFINITION_RE = re.compile(r"\b(is|are|means|refers to)\b", re.I)
 
 
 def _question_answers(ctx: PageContext) -> list[str]:
-    """Paragraph text directly following each question heading (H2-H6)."""
     out = []
     for h in ctx.soup.find_all(re.compile(r"^h[2-6]$")):
         if not is_question(h.get_text(" ", strip=True)):

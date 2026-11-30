@@ -17,10 +17,9 @@ def page(head="", body=""):
     return f"<html><head>{head}</head><body>{body}</body></html>"
 
 
-WORDS = lambda n: " ".join(["word"] * n)  # noqa: E731
+WORDS = lambda n: " ".join(["word"] * n)
 
 
-# ---------- SEO ----------
 def test_title_length():
     assert run("title_length", page("<title>" + "x" * 45 + "</title>"))[0]
     assert not run("title_length", page("<title>Hi</title>"))[0]
@@ -71,7 +70,6 @@ def test_word_count():
     assert not run("word_count", page(body=f"<p>{WORDS(50)}</p>"))[0]
 
 
-# ---------- GEO ----------
 def test_answer_first():
     assert run("answer_first", page(body=f"<p>{WORDS(40)}</p><p>{WORDS(200)}</p>"))[0]
     assert not run("answer_first", page(body=f"<p>{WORDS(90)}</p>"))[0]
@@ -119,7 +117,6 @@ def test_lists_tables():
     assert not run("lists_tables", page(body="<p>a</p>"))[0]
 
 
-# ---------- robustness (Review Focus 3) ----------
 @pytest.mark.parametrize("html,ctype", [("", "text/html"), ("%PDF-1.7 binary", "application/pdf")])
 def test_all_checks_survive_empty_page(html, ctype):
     ctx = make_ctx(html, content_type=ctype)

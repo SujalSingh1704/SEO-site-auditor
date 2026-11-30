@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Sitemap for the Search Visibility Auditor project site.
-  The site is one page, so it lists one URL: the canonical landing page.
-  Section anchors (#faq etc.) are not listed because search engines ignore
-  URL fragments. The live app (seo-analyze.streamlit.app) is on another
-  host and cannot be listed here.
-  Update <lastmod> whenever docs/index.html changes.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
