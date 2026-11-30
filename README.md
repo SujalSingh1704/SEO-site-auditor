@@ -1,7 +1,7 @@
 # Search Visibility Auditor
 
 **Live app:** https://seo-analyze.streamlit.app/  
-**Project page:** [https://sujalsingh1704.github.io/SEO/](https://sujalsingh1704.github.io/SEO-site-auditor/)
+**Project page:** https://sujalsingh1704.github.io/SEO-site-auditor/
 
 A single-page Streamlit app that audits a web page for search visibility across five areas: SEO, GEO, AEO, ADO and SCO. Each area is handled by its own agent, and the agents are wired together as a LangGraph graph.
 
